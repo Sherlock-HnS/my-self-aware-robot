@@ -46,6 +46,7 @@ if CLIENT then
 			end	
 			local transitionProgress = math.Clamp((RealTime() - transitionStart) / 0.25, 0, 1)
 			local cam = ent:GetAttachment(ent:LookupAttachment('camera'))
+			if not cam then return end
 			return {
 				origin = LerpVector(transitionProgress, pos, cam.Pos),
 				angles = LerpAngle(transitionProgress, angles, cam.Ang),
@@ -82,6 +83,7 @@ if CLIENT then
             end
             local transitionProgress = math.Clamp((RealTime() - transitionStart) / 0.25, 0, 1)
             local cam = ent:GetAttachment(ent:LookupAttachment("camera"))
+            if not cam then return end
             return {
                 origin = LerpVector(transitionProgress, pos, cam.Pos),
                 angles = LerpAngle(transitionProgress, angles, cam.Ang),

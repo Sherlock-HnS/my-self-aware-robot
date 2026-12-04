@@ -232,6 +232,7 @@ end
         if self:GetNWBool("Damaged") then return end
 
 timer.Simple(2, function()    
+    if not IsValid(self) then return end
             self.Alerted = false
 
             print("lost")
