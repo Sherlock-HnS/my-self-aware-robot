@@ -11,8 +11,13 @@ ENT.Spawnable = true
 function ENT:HealthBar()
     self.HookName = "Healthbarelberrrobot" .. self:EntIndex()
 
-    hook.Add("PostDrawTranslucentRenderables", self.HookName, function()
-    if not IsValid(self) then return end    
+    local hookName = self.HookName
+    hook.Add("PostDrawTranslucentRenderables", hookName, function(bDepth, bSkybox)
+        if bDepth or bSkybox then return end
+        if not IsValid(self) then -- o hook ficava para sempre depois que o mini-robô sumia
+            hook.Remove("PostDrawTranslucentRenderables", hookName)
+            return
+        end
         local pos = self:GetPos() + Vector(0,0,50)
         local ang = Angle(0, LocalPlayer():EyeAngles().y - 90, 90)
 
