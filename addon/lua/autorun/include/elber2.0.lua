@@ -651,6 +651,7 @@ pk_pills.packStart("MY SELF AWARE ROBOT","MY SELF AWARE ROBOT","icon/Q_menu_icon
 pk_pills.register("pill_elberr2",{
 
     printName="BIG E.L.B.E.R.R",
+    hnsHitbox = {}, -- Hitbox API: caixa = hull da pill (tiros redirecionados)
 	
     model="models/whynotboi/pills/elberr2/elberr2.mdl",
 	
@@ -2088,6 +2089,7 @@ end
 pk_pills.register("pill_selfawarerobotelbert",{
 
     printName="E.L.B.E.R.R",
+    hnsHitbox = {}, -- Hitbox API: caixa = hull da pill (tiros redirecionados)
 	
     model="models/whynotboi/pills/elberr/elberr.mdl",
 	
